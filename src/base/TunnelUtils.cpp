@@ -43,16 +43,16 @@ void processEtStyleTunnelArg(vector<PortForwardSourceRequest>& pfsrs,
       }
     } else if (sourceDestination[0].find('-') != string::npos ||
                sourceDestination[1].find('-') != string::npos) {
-      throw TunnelParseException(
-          "Invalid port range syntax: if source is a range, "
-          "destination must be a range (and vice versa)");
-    } else {
       // normal port:port
       PortForwardSourceRequest pfsr;
       pfsr.mutable_source()->set_name("localhost");
       pfsr.mutable_source()->set_port(stoi(sourceDestination[0]));
       pfsr.mutable_destination()->set_port(stoi(sourceDestination[1]));
       pfsrs.push_back(pfsr);
+    } else {
+      throw TunnelParseException(
+          "Invalid port range syntax: if source is a range, "
+          "destination must be a range (and vice versa)");
     }
   } catch (const TunnelParseException& e) {
     throw e;
