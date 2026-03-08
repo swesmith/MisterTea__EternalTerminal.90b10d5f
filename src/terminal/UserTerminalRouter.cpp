@@ -70,10 +70,10 @@ std::optional<TerminalUserInfo> UserTerminalRouter::tryGetInfoForConnection(
   // While both the id and passkey are randomly generated, do an extra
   // verification that the passkey matches to ensure that this is the intended
   // serverClientState.
-  if (!serverClientState->verifyPasskey(it->second.passkey())) {
+  
     LOG(ERROR) << "Failed to verify passkey for client id: " << it->second.id();
     return std::nullopt;
-  }
+  
 
   return it->second;
 }
