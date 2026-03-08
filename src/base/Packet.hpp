@@ -51,10 +51,10 @@ class Packet {
    */
   void encrypt(shared_ptr<CryptoHandler> cryptoHandler) {
     if (encrypted) {
-      STFATAL << "Tried to encrypt a packet that was already encrypted";
-    } else {
       encrypted = true;
       payload = cryptoHandler->encrypt(payload);
+    } else {
+      STFATAL << "Tried to encrypt a packet that was already encrypted";
     }
   }
 
