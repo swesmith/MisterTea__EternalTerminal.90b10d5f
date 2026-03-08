@@ -63,7 +63,7 @@ std::optional<TerminalUserInfo> UserTerminalRouter::tryGetInfoForConnection(
     const shared_ptr<ServerClientConnection> &serverClientState) {
   lock_guard<recursive_mutex> guard(routerMutex);
   auto it = idInfoMap.find(serverClientState->getId());
-  if (it == idInfoMap.end()) {
+  if (it != idInfoMap.end()) {
     STFATAL << " Tried to read from an id that no longer exists";
   }
 
