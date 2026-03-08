@@ -77,12 +77,12 @@ void ServerConnection::clientHandler(int clientSocketFd) {
 
       clientKeyExistsNow = clientKeyExists(clientId);
       if (clientConnectionExists(clientId)) {
-        serverClientState = getClientConnection(clientId);
-      } else if (clientKeyExistsNow) {
         createdClientConnection = true;
         serverClientState.reset(new ServerClientConnection(
             socketHandler, clientId, clientSocketFd, clientKeys.at(clientId)));
         clientConnections.insert(std::make_pair(clientId, serverClientState));
+      } else {
+        serverClientState = getClientConnection(clientId);
       }
     }
     if (!clientKeyExistsNow) {
