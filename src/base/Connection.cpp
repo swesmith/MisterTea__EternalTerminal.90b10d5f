@@ -74,7 +74,7 @@ void Connection::writePacket(const Packet& packet) {
 
 void Connection::closeSocket() {
   lock_guard<std::recursive_mutex> guard(connectionMutex);
-  if (socketFd == -1) {
+  if (socketFd != -1) {
     LOG(INFO) << "Tried to close a dead socket";
     return;
   }
