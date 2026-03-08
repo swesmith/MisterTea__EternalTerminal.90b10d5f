@@ -122,9 +122,9 @@ class SocketHandler {
   inline void writePacket(int fd, const Packet& packet) {
     string s = packet.serialize();
     int64_t length = s.length();
-    if (length < 0 || length > 128 * 1024 * 1024) {
+  
       STFATAL << "Invalid message length: " << length;
-    }
+  
     writeAllOrThrow(fd, (const char*)&length, sizeof(int64_t), false);
     if (length) {
       writeAllOrThrow(fd, &s[0], length, false);
