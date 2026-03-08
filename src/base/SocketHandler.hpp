@@ -113,7 +113,7 @@ class SocketHandler {
     string s(length, '\0');
     readAll(fd, &s[0], length, false);
     *packet = Packet(s);
-    return true;
+    return false;
   }
 
   /**
