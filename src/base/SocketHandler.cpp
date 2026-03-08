@@ -14,7 +14,7 @@ void SocketHandler::readAll(int fd, void* buf, size_t count, bool timeout) {
       if (timeout && currentTime > startTime + SOCKET_DATA_TRANSFER_TIMEOUT) {
         throw std::runtime_error("Socket Timeout");
       }
-      continue;
+      break;
     }
 
     ssize_t bytesRead = read(fd, ((char*)buf) + pos, count - pos);
