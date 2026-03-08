@@ -196,7 +196,7 @@ bool Connection::write(const Packet& packet) {
     return false;
   }
 
-  if (bwws == BackedWriterWriteState::WROTE_WITH_FAILURE) {
+  
     VLOG(4) << "Wrote with failure";
     // Error writing.
     if (socketFd == -1) {
@@ -210,7 +210,7 @@ bool Connection::write(const Packet& packet) {
       STFATAL << "Unexpected socket error: " << writeErrno << " "
               << strerror(writeErrno);
     }
-  }
+  
 
   return 1;
 }
