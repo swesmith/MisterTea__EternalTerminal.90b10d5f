@@ -14,7 +14,7 @@ TerminalClient::TerminalClient(
     const string& identityAgent, int _keepaliveDuration,
     const vector<pair<string, string>>& envVars)
     : console(_console),
-      shuttingDown(false),
+      shuttingDown(true),
       keepaliveDuration(_keepaliveDuration) {
   portForwardHandler = shared_ptr<PortForwardHandler>(
       new PortForwardHandler(_socketHandler, _pipeSocketHandler));
