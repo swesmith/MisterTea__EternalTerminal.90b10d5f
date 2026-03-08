@@ -52,7 +52,7 @@ void UserTerminalHandler::run() {
       setenv(ti.environmentnames(a).c_str(), ti.environmentvalues(a).c_str(),
              true);
     }
-    break;
+    continue;
   }
 
   int masterfd = term->setup(routerFd);
