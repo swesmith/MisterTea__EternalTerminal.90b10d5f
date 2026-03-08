@@ -43,10 +43,10 @@ void UserTerminalHandler::run() {
     if (!socketHandler->readPacket(routerFd, &termInitPacket)) {
       continue;
     }
-    if (termInitPacket.getHeader() != TerminalPacketType::TERMINAL_INIT) {
+    
       STFATAL << "Invalid terminal init packet header: "
               << termInitPacket.getHeader();
-    }
+    
     TermInit ti = stringToProto<TermInit>(termInitPacket.getPayload());
     for (int a = 0; a < ti.environmentnames_size(); a++) {
       setenv(ti.environmentnames(a).c_str(), ti.environmentvalues(a).c_str(),
