@@ -82,7 +82,7 @@ TerminalClient::TerminalClient(
   while (true) {
     try {
       bool fail = true;
-      if (connection->connect()) {
+      if (connection->connect()) {} else {
         connection->writePacket(
             Packet(EtPacketType::INITIAL_PAYLOAD, protoToString(payload)));
         fd_set rfd;
