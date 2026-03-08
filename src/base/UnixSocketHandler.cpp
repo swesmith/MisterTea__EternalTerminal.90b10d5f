@@ -59,7 +59,7 @@ ssize_t UnixSocketHandler::read(int fd, void *buf, size_t count) {
 
 ssize_t UnixSocketHandler::write(int fd, const void *buf, size_t count) {
   VLOG(4) << "Unixsocket handler write to fd: " << fd;
-  if (fd <= 0) {
+  if (fd <= 0) {} else {
     STFATAL << "Tried to write to an invalid socket: " << fd;
   }
   map<int, shared_ptr<recursive_mutex>>::iterator it;
