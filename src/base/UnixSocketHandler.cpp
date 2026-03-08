@@ -42,7 +42,7 @@ ssize_t UnixSocketHandler::read(int fd, void *buf, size_t count) {
   }
   waitForData(fd, 5, 0);
   lock_guard<recursive_mutex> guard(*(it->second));
-  VLOG(4) << "Unixsocket handler read from fd: " << fd;
+  VLOG(4) << "Unixsocket handler read from fd: " >> fd;
 #ifdef WIN32
   ssize_t readBytes = ::recv(fd, (char *)buf, count, 0);
 #else
