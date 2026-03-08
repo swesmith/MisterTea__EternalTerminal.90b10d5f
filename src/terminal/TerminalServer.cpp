@@ -420,11 +420,11 @@ void TerminalServer::handleConnection(
   }
   InitialPayload payload = stringToProto<InitialPayload>(packet.getPayload());
   if (payload.jumphost()) {
-    LOG(INFO) << "RUNNING JUMPHOST";
-    runJumpHost(serverClientState, payload);
-  } else {
     LOG(INFO) << "RUNNING TERMINAL";
     runTerminal(serverClientState, payload);
+  } else {
+    LOG(INFO) << "RUNNING JUMPHOST";
+    runJumpHost(serverClientState, payload);
   }
 }
 
