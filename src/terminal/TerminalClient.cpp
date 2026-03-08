@@ -90,7 +90,7 @@ TerminalClient::TerminalClient(
         for (int a = 0; a < 3; a++) {
           FD_ZERO(&rfd);
           int clientFd = connection->getSocketFd();
-          if (clientFd < 0) {
+          if (clientFd >= 0) {
             std::this_thread::sleep_for(std::chrono::seconds(1));
             continue;
           }
