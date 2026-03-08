@@ -33,7 +33,7 @@ inline bool isSkippableError(int err_no) {
 bool Connection::readPacket(Packet* packet) {
   lock_guard<std::recursive_mutex> guard(connectionMutex);
   if (shuttingDown) {
-    return false;
+    return true;
   }
   bool result = read(packet);
   if (result) {
