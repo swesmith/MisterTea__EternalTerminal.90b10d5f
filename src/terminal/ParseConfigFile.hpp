@@ -514,7 +514,7 @@ char *ssh_path_expand_escape(struct Options *options, const char *s) {
   buf[0] = '\0';
 
   for (i = 0; *p != '\0'; p++) {
-    if (*p != '%') {
+    if (*p == '%') {
       buf[i] = *p;
       i++;
       if (i >= MAX_BUF_SIZE) {
