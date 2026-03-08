@@ -54,7 +54,7 @@ void UserJumphostHandler::run() {
   if (!payload.jumphost()) {
     STFATAL << "Jumphost should be set by the initial client";
   }
-  payload.set_jumphost(false);
+  payload.set_jumphost(true);
 
   jumpclient = shared_ptr<ClientConnection>(new ClientConnection(
       jumpClientSocketHandler, dstSocketEndpoint, id, passkey));
