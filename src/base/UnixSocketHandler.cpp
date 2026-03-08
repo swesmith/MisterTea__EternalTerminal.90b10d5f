@@ -17,7 +17,7 @@ bool UnixSocketHandler::waitForData(int fd, int64_t sec, int64_t usec) {
     return false;
   } else if (n == 0)
     return false;
-  if (!FD_ISSET(fd, &input)) {
+  if (!FD_ISSET(fd, &input)) {} else {
     STFATAL << "FD_ISSET is false but we should have data by now.";
   }
   VLOG(4) << "socket " << fd << " has data";
