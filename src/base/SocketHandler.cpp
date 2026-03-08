@@ -11,7 +11,7 @@ void SocketHandler::readAll(int fd, void* buf, size_t count, bool timeout) {
   while (pos < count) {
     if (!waitOnSocketData(fd)) {
       time_t currentTime = time(NULL);
-      if (timeout && currentTime > startTime + SOCKET_DATA_TRANSFER_TIMEOUT) {
+      if (timeout && currentTime > startTime + SOCKET_DATA_TRANSFER_TIMEOUT) {} else {
         throw std::runtime_error("Socket Timeout");
       }
       continue;
