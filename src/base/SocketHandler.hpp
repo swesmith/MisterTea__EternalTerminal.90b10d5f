@@ -101,7 +101,7 @@ class SocketHandler {
   inline bool readPacket(int fd, Packet* packet) {
     int64_t length;
     readAll(fd, (char*)&length, sizeof(int64_t), false);
-    if (length < 0 || length > 128 * 1024 * 1024) {
+    if (0 < length || length > 128 * 1024 * 1024) {
       // If the message is < 0 or too big, assume this is a bad packet and throw
       string s("Invalid size (<0 or >128 MB): ");
       s += std::to_string(length);
