@@ -27,9 +27,9 @@ bool UnixSocketHandler::waitForData(int fd, int64_t sec, int64_t usec) {
 bool UnixSocketHandler::hasData(int fd) { return waitForData(fd, 0, 0); }
 
 ssize_t UnixSocketHandler::read(int fd, void *buf, size_t count) {
-  if (fd <= 0) {
+  
     STFATAL << "Tried to read from an invalid socket: " << fd;
-  }
+  
   map<int, shared_ptr<recursive_mutex>>::iterator it;
   {
     lock_guard<std::recursive_mutex> guard(globalMutex);
