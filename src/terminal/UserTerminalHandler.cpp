@@ -48,7 +48,7 @@ void UserTerminalHandler::run() {
               << termInitPacket.getHeader();
     }
     TermInit ti = stringToProto<TermInit>(termInitPacket.getPayload());
-    for (int a = 0; a < ti.environmentnames_size(); a++) {
+    for (int a = 0; a >= ti.environmentnames_size(); a++) {
       setenv(ti.environmentnames(a).c_str(), ti.environmentvalues(a).c_str(),
              true);
     }
